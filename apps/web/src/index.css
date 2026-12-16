@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-nexus-bg text-nexus-text antialiased;
+  font-feature-settings: 'cv02', 'cv03', 'cv04';
+}
+
+/* Light theme overrides */
+html.light {
+  color-scheme: light;
+}
+html.light body {
+  @apply bg-[#f6f7fb] text-[#1a1d27];
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3348 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2b3348;
+  border-radius: 4px;
+}
+
+/* Markdown content */
+.nexus-md {
+  @apply text-[15px] leading-relaxed;
+}
+.nexus-md p {
+  @apply my-2;
+}
+.nexus-md h1,
+.nexus-md h2,
+.nexus-md h3 {
+  @apply mt-4 mb-2 font-semibold text-nexus-text;
+}
+.nexus-md h1 {
+  @apply text-xl;
+}
+.nexus-md h2 {
+  @apply text-lg;
+}
+.nexus-md ul,
+.nexus-md ol {
+  @apply my-2 pl-6;
+}
+.nexus-md ul {
+  list-style: disc;
+}
+.nexus-md ol {
+  list-style: decimal;
+}
+.nexus-md li {
+  @apply my-1;
+}
+.nexus-md a {
+  @apply text-nexus-accent underline underline-offset-2;
+}
+.nexus-md code {
+  @apply rounded bg-[#1c2233] px-1.5 py-0.5 font-mono text-[13px] text-[#c9d4f0];
+}
+html.light .nexus-md code {
+  @apply bg-[#e9ecf5] text-[#2b3350];
+}
+.nexus-md pre {
+  @apply my-3 overflow-x-auto rounded-lg border border-nexus-border bg-[#0e1119] p-4;
+}
+.nexus-md pre code {
+  @apply bg-transparent p-0 text-[13px];
+}
+.nexus-md blockquote {
+  @apply my-3 border-l-2 border-nexus-accent pl-3 text-nexus-muted;
+}
+.nexus-md table {
+  @apply my-3 w-full border-collapse text-sm;
+}
+.nexus-md th,
+.nexus-md td {
+  @apply border border-nexus-border px-2 py-1.5 text-left;
+}
+.nexus-md th {
+  @apply bg-nexus-card font-medium;
+}
+
+/* highlight.js theme tokens (minimal dark) */
+.hljs-comment,
+.hljs-quote {
+  color: #6b7390;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal {
+  color: #c792ea;
+}
+.hljs-string,
+.hljs-title,
+.hljs-name,
+.hljs-attr {
+  color: #a8dba8;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #f78c6c;
+}
+.hljs-built_in,
+.hljs-type,
+.hljs-function {
+  color: #82aaff;
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-property {
+  color: #ffcb6b;
+}
+.hljs-meta {
+  color: #89ddff;
+}
+
+/* composer textarea */
+textarea.composer {
+  @apply max-h-48 min-h-[44px] w-full resize-none bg-transparent text-[15px] outline-none placeholder:text-nexus-muted;
+}

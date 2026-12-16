@@ -1,0 +1,24 @@
+{
+  "name": "@nexus/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/server.mjs --packages=external"
+  },
+  "dependencies": {
+    "@nexus/ai-router": "*",
+    "@nexus/provider-adapters": "*",
+    "@nexus/shared-types": "*",
+    "@nexus/tool-registry": "*",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+# Agent worker — isolated execution environment for long-running jobs.
+# Untrusted code from code.run executes here (container boundary), not on
+# the public API host.
+FROM node:22-slim
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY packages ./packages
+COPY services ./services
+RUN npm ci --workspaces --include-workspace-root
+COPY tsconfig.json ./
+# non-root user — never run agents as root
+RUN useradd -m nexus && mkdir -p /data && chown -R nexus:nexus /app /data
+USER nexus
+CMD ["npm", "run", "start", "-w", "@nexus/agent-worker"]

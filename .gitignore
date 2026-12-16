@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+coverage/
+data/
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.tsbuildinfo
+.vercel
+apps/web/dist/
+services/api/dist/
