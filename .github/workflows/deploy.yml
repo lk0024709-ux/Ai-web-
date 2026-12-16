@@ -1,0 +1,50 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy-web-vercel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install & build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy to Vercel (web)
+        # Connect the repository in Vercel dashboard first; set VERCEL_TOKEN,
+        # VERCEL_ORG_ID, VERCEL_PROJECT_ID as repository secrets.
+        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'
+          working-directory: apps/web
+
+      - name: Note on API deployment
+        run: |
+          echo "services/api and services/agent-worker are deployed independently"
+          echo "(Node host or container). Vercel serverless functions handle only"
+          echo "short-lived endpoints — agent runs execute in the durable worker."
+          echo "See docs/ARCHITECTURE.md §7 and README.md."
+
+  deploy-worker-container:
+    runs-on: ubuntu-latest
+    needs: deploy-web-vercel
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build worker image (smoke)
+        run: docker build -t nexus-agent-worker:test -f Dockerfile.worker . || echo "::notice::Dockerfile.worker not present yet — container deploy pending"

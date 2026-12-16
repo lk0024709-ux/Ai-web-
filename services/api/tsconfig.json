@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@nexus/shared-types": ["../../packages/shared-types/src/index.ts"],
+      "@nexus/provider-adapters": ["../../packages/provider-adapters/src/index.ts"],
+      "@nexus/ai-router": ["../../packages/ai-router/src/index.ts"],
+      "@nexus/tool-registry": ["../../packages/tool-registry/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}
